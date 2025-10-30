@@ -64,7 +64,7 @@ export class TicTacToeBoard extends HTMLElement {
       <div class="board"></div>
     `
 
-    this.setSize(3)
+    this.setSize(7)
   }
 
   get boardEl () {

@@ -24,12 +24,12 @@ type MapBuilder struct {
 func NewMapBuilder() *MapBuilder {
 	mb := &MapBuilder{
 		buildWinMapChan: make(chan *game.Game, 1),
-		todoChan:        make(chan Task, 300),
+		todoChan:        make(chan Task, 1000),
 		doneChan:        make(chan Task),
 		stats:           NewStats(),
 	}
 
-	for i := 0; i < 300; i++ {
+	for i := 0; i < 100; i++ {
 		go mb.todoWorker()
 	}
 

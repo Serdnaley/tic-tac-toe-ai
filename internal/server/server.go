@@ -2,12 +2,13 @@ package server
 
 import (
 	"fmt"
-	"github.com/gin-gonic/gin"
 	"net/http"
 	"tictactoe/internal/game"
 	"tictactoe/internal/map_builder"
 	"tictactoe/internal/map_reader"
 	"tictactoe/internal/map_storage"
+
+	"github.com/gin-gonic/gin"
 )
 
 type Server struct {

@@ -5,6 +5,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"tictactoe/internal/game"
 	"tictactoe/internal/util"
 )
@@ -57,11 +58,18 @@ func IsMapExist(s, l int) bool {
 }
 
 func getChunkFilePath(g *game.Game) string {
-	return filepath.Join(
-		getChunksDir(),
-		util.GetMapKey(g.Size, g.WinLength),
-		string(g.Board[0:len(g.Board)-6]),
-	)
+	mapKey := util.GetMapKey(g.Size, g.WinLength)
+	name := string(g.Board)
+
+	chunkSize := 10
+
+	chunks := make([]string, 0)
+	for i := 0; i < len(name); i += chunkSize {
+		end := min(i+chunkSize, len(name))
+		chunks = append(chunks, name[i:int(end)])
+	}
+
+	return filepath.Join(getChunksDir(), mapKey, strings.Join(chunks, "/"))
 }
 
 func getChunksDir() string {

@@ -71,13 +71,8 @@ func (s *Stats) GetPercent() float64 {
 }
 
 func (s *Stats) Print(start time.Time) {
-	p := s.GetPercent()
-	fmt.Println("time elapsed:", time.Since(start))
-	fmt.Println("time estimated:", time.Duration(float64(time.Since(start))/p*100))
-	fmt.Println("games in progress:", atomic.LoadUint64(&s.gamesInProgress))
 	fmt.Println("games estimated:", atomic.LoadUint64(&s.gamesCountEstimated))
 	fmt.Println("games played:", atomic.LoadUint64(&s.games.played))
-	fmt.Println("games %:", p)
 	fmt.Println("games won:", atomic.LoadUint64(&s.games.won))
 	fmt.Println("games lose:", atomic.LoadUint64(&s.games.lose))
 	fmt.Println("games draw:", atomic.LoadUint64(&s.games.draw))
